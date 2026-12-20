@@ -20,7 +20,7 @@ def _base(f: go.Figure, titulo="", h=380, legenda=True) -> go.Figure:
         template="plotly_white", title=dict(text=titulo, x=0, font=dict(size=15)), height=h,
         margin=dict(l=50, r=20, t=50 if titulo else 20, b=40), font=dict(color=TXT, size=12),
         legend=dict(orientation="h", y=-0.18) if legenda else dict(), showlegend=legenda,
-        hoverlabel=dict(font_size=12),
+        hoverlabel=dict(font_size=12), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
     )
     return f
 

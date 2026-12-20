@@ -73,10 +73,16 @@ TABS = [
 
 app.layout = html.Div(
     [
+        dcc.Store(id="theme", storage_type="local"),
         html.Div(
             [
-                html.H1("Volumetria de atendimentos"),
-                html.Div(f"Suporte Técnico · {D_MIN:%d/%m/%Y} a {D_MAX:%d/%m/%Y} · volume = atendimentos abertos", className="sub"),
+                html.Div(
+                    [
+                        html.H1("Volumetria de atendimentos"),
+                        html.Div(f"Suporte Técnico · {D_MIN:%d/%m/%Y} a {D_MAX:%d/%m/%Y} · volume = atendimentos abertos", className="sub"),
+                    ]
+                ),
+                html.Button("🌙", id="theme-btn", className="theme-btn", title="Alternar modo dia/noite", n_clicks=0),
             ],
             className="top",
         ),
@@ -112,6 +118,26 @@ app.layout = html.Div(
 
 FILTROS = [Input("f-data", "start_date"), Input("f-data", "end_date"), Input("f-canal", "value"), Input("f-origem", "value"), Input("f-trat", "value")]
 SKELETON = {"dia", "cap"}
+
+
+# --------------------------------------------------------------------------- tema dia/noite
+app.clientside_callback(
+    """function(n, atual) {
+        var sistema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var cur = atual || sistema;
+        if (!n) { return cur; }
+        return cur === 'dark' ? 'light' : 'dark';
+    }""",
+    Output("theme", "data"), Input("theme-btn", "n_clicks"), State("theme", "data"),
+)
+app.clientside_callback(
+    """function(t) {
+        t = t || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        return t === 'dark' ? '☀️' : '🌙';
+    }""",
+    Output("theme-btn", "children"), Input("theme", "data"),
+)
 
 
 # --------------------------------------------------------------------------- abas

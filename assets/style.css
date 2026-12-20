@@ -1,8 +1,9 @@
-:root{--tx:#1d2733;--mu:#667085;--gr:#e4e7ec;--bg:#f5f7fa;--ac:#1f5ea8}
+:root{--tx:#1d2733;--mu:#667085;--gr:#e4e7ec;--bg:#f5f7fa;--ac:#1f5ea8;--card:#fff;--hl:#eef4fb;--hlb:#c7dcf3;color-scheme:light}
+:root[data-theme="dark"]{--tx:#e6e9ef;--mu:#9aa4b5;--gr:#2f3847;--bg:#0f141b;--ac:#5b9bf0;--card:#1a212c;--hl:#18283d;--hlb:#2c4a72;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,"Segoe UI",sans-serif}
 .page{max-width:1400px;margin:0 auto;padding:16px 20px 40px}
 .top h1{margin:0;font-size:24px}.top .sub{color:var(--mu);margin-bottom:12px}
-.filtros{display:flex;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--gr);border-radius:12px;padding:12px 16px;margin-bottom:12px;align-items:flex-start}
+.filtros{display:flex;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--gr);border-radius:12px;padding:12px 16px;margin-bottom:12px;align-items:flex-start}
 .filtros.inner{border:0;padding:0;margin:0}
 .f{min-width:200px}.f.w2{min-width:260px;flex:1}
 .f label{display:block;font-size:12px;color:var(--mu);margin-bottom:4px;font-weight:600}
@@ -10,13 +11,36 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,"Sego
 .tabs{margin-bottom:12px}.tab{padding:8px 14px!important;font-size:13px}.tab-sel{border-top:2px solid var(--ac)!important;font-weight:600}
 .content{min-height:300px}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}.col{flex:1 1 560px;min-width:0}
-.card{background:#fff;border:1px solid var(--gr);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--gr);border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .row .card{margin-bottom:0;height:100%;box-sizing:border-box}
-.card.destaque{background:#eef4fb;border-color:#c7dcf3;font-size:15px}
+.card.destaque{background:var(--hl);border-color:var(--hlb);font-size:15px}
 .card h3{margin:4px 0 8px;font-size:15px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 12px}
-.kpi{background:#fff;border:1px solid var(--gr);border-radius:12px;padding:10px 12px}
+.kpi{background:var(--card);border:1px solid var(--gr);border-radius:12px;padding:10px 12px}
 .kl{font-size:12px;color:var(--mu)}.kv{font-size:24px;font-weight:700;line-height:1.2}.ks{font-size:12px;color:var(--mu)}
 .nota{color:var(--mu);font-size:12px;margin:6px 2px 12px}
 .btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin:10px 8px 0 0}
 .rodape{color:var(--mu);font-size:12px;margin-top:24px}
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.theme-btn{font-size:22px;line-height:1;background:var(--card);border:1px solid var(--gr);border-radius:999px;width:44px;height:44px;cursor:pointer}
+.theme-btn:hover{border-color:var(--ac)}
+/* modo noite: textos e linhas dos gráficos Plotly */
+[data-theme="dark"] .js-plotly-plot .xtick text,[data-theme="dark"] .js-plotly-plot .ytick text,[data-theme="dark"] .js-plotly-plot .gtitle,
+[data-theme="dark"] .js-plotly-plot .g-xtitle text,[data-theme="dark"] .js-plotly-plot .g-ytitle text,[data-theme="dark"] .js-plotly-plot .legendtext,
+[data-theme="dark"] .js-plotly-plot .annotation-text,[data-theme="dark"] .js-plotly-plot .cbaxis text,[data-theme="dark"] .js-plotly-plot .infolayer .g-gtitle text,
+[data-theme="dark"] .js-plotly-plot .g-y2title text{fill:var(--tx)!important}
+[data-theme="dark"] .js-plotly-plot .gridlayer path,[data-theme="dark"] .js-plotly-plot .zerolinelayer path{stroke:#2f3847!important}
+[data-theme="dark"] .js-plotly-plot .xy2 path,[data-theme="dark"] .js-plotly-plot .crisp{stroke:#2f3847}
+[data-theme="dark"] .js-plotly-plot .modebar{filter:invert(.85)}
+/* modo noite: variáveis internas do Dash (calendário, dropdown, tabelas) */
+:root[data-theme="dark"]{--Dash-Stroke-Strong:rgba(200,215,240,.45);--Dash-Stroke-Weak:rgba(200,215,240,.14);--Dash-Fill-Interactive-Strong:#5b9bf0;
+--Dash-Fill-Interactive-Weak:rgba(200,215,240,.06);--Dash-Fill-Inverse-Strong:#1a212c;--Dash-Text-Primary:#e6e9ef;--Dash-Text-Strong:#fff;--Dash-Text-Weak:#9aa4b5;
+--Dash-Text-Disabled:#6b7587;--Dash-Fill-Primary-Hover:rgba(200,215,240,.08);--Dash-Fill-Primary-Active:rgba(200,215,240,.14);--Dash-Fill-Disabled:rgba(200,215,240,.1);
+--Dash-Shading-Strong:rgba(0,0,0,.6);--Dash-Shading-Weak:rgba(0,0,0,.4)}
+.tab{background:var(--card)!important;color:var(--tx)!important;border-color:var(--gr)!important}
+.tab.tab-sel,.tab--selected{border-top:2px solid var(--ac)!important;font-weight:600}
+[data-theme="dark"] .dash-spreadsheet-container .dash-spreadsheet-inner td,[data-theme="dark"] .dash-spreadsheet-container .dash-spreadsheet-inner th{background:var(--card)!important;color:var(--tx)!important}
+/* mapas de calor: inverte a rampa (baixo = escuro) e mantém o texto legível */
+[data-theme="dark"] .js-plotly-plot .heatmaplayer .hm,[data-theme="dark"] .js-plotly-plot .cbfills{filter:invert(1) hue-rotate(180deg)}
+[data-theme="dark"] .js-plotly-plot .heatmaplayer text{fill:#fff!important;stroke:#0b1018;stroke-width:2.5px;paint-order:stroke;font-weight:600}
