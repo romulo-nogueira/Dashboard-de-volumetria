@@ -184,7 +184,7 @@ def aba_dow(c: an.Ctx):
     tab = dash_table.DataTable(
         data=g.round(1).to_dict("records"),
         columns=[{"name": n, "id": i} for n, i in [("Dia", "Dia"), ("Nº de dias", "n"), ("Média", "media"), ("Mediana", "mediana"), ("P80", "p80"), ("Mínimo", "minimo"), ("Máximo", "maximo")]],
-        style_cell={"textAlign": "right", "padding": "6px 10px", "fontFamily": "inherit"}, style_cell_conditional=[{"if": {"column_id": "Dia"}, "textAlign": "left"}],
+        style_cell={"textAlign": "right", "padding": "6px 10px", "fontFamily": "system-ui, Segoe UI, sans-serif", "fontSize": "13px"}, style_cell_conditional=[{"if": {"column_id": "Dia"}, "textAlign": "left"}],
         style_header={"fontWeight": "600"},
     )
     return [
@@ -207,7 +207,7 @@ def aba_picos(c: an.Ctx):
         data=[{"Dia": r["rotulo"], "Volume": int(r["volume"]), "Mediana do dia da semana": fmt(r["mediana_dow"]), "× mediana": fmt(r["razao"], 2), "z robusto": fmt(r["z"], 1),
                "Classificação": "ATÍPICO" if r["atipico"] else "acima do normal"} for _, r in at.iterrows()],
         columns=[{"name": k, "id": k} for k in ["Dia", "Volume", "Mediana do dia da semana", "× mediana", "z robusto", "Classificação"]],
-        style_cell={"textAlign": "right", "padding": "6px 10px", "fontFamily": "inherit"}, style_cell_conditional=[{"if": {"column_id": "Dia"}, "textAlign": "left"}],
+        style_cell={"textAlign": "right", "padding": "6px 10px", "fontFamily": "system-ui, Segoe UI, sans-serif", "fontSize": "13px"}, style_cell_conditional=[{"if": {"column_id": "Dia"}, "textAlign": "left"}],
         style_header={"fontWeight": "600"}, style_data_conditional=[{"if": {"filter_query": '{Classificação} = "ATÍPICO"'}, "color": fg.ATIP, "fontWeight": "600"}],
     )
     return [
@@ -287,16 +287,17 @@ def aba_prev(c: an.Ctx):
     prev = an.previsao(c.daily)
     cdh = an.contagem_dia_hora(c.df, c.validos)
     tab = dash_table.DataTable(
-        id="prev-tab",
+        id="prev-tab", style_table={"overflowX": "auto"}, css=[{"selector": ".dash-spreadsheet td div", "rule": "white-space: nowrap"}],
         data=[{"Data": f"{r['data']:%d/%m/%Y}", "Dia": r["dow_nome"], "Previsto (mediana)": round(r["previsto"]), "P80 (planejar)": round(r["p80"]),
-               "Mín–máx histórico": f"{r['minimo']:.0f}–{r['maximo']:.0f}", "Base (nº de dias)": r["base_dias"], "Feriado": r["feriado"] or ""} for _, r in prev.iterrows()],
+               "Mín–máx histórico": f"{r['minimo']:.0f}–{r['maximo']:.0f}", "Base (nº de dias)": r["base_dias"], "Feriado": r["feriado"] if isinstance(r["feriado"], str) else "—"} for _, r in prev.iterrows()],
         columns=[{"name": k, "id": k} for k in ["Data", "Dia", "Previsto (mediana)", "P80 (planejar)", "Mín–máx histórico", "Base (nº de dias)", "Feriado"]],
-        style_cell={"textAlign": "right", "padding": "6px 10px", "fontFamily": "inherit"}, style_cell_conditional=[{"if": {"column_id": c_}, "textAlign": "left"} for c_ in ("Data", "Dia", "Feriado")],
-        style_header={"fontWeight": "600"}, style_data_conditional=[{"if": {"filter_query": '{Feriado} != ""'}, "color": fg.ATIP}],
+        style_cell={"textAlign": "right", "padding": "6px 10px", "fontFamily": "system-ui, Segoe UI, sans-serif", "fontSize": "13px"}, style_cell_conditional=[{"if": {"column_id": c_}, "textAlign": "left"} for c_ in ("Data", "Dia", "Feriado")],
+        style_header={"fontWeight": "600"}, style_data_conditional=[{"if": {"filter_query": '{Feriado} != "—"'}, "color": fg.ATIP}],
     )
     return [
         card(graph(fg.fig_previsao(c, prev))),
-        row(card([html.H3("Próximos 14 dias"), tab, html.Button("Baixar previsão (CSV)", id="btn-prev", className="btn")]), card(graph(fg.fig_previsao_horas(prev, cdh)))),
+        card([html.H3("Próximos 14 dias"), tab, html.Button("Baixar previsão (CSV)", id="btn-prev", className="btn")]),
+        card(graph(fg.fig_previsao_horas(prev, cdh))),
         nota("Previsão sazonal ingênua: mediana (e P80) dos últimos 4 mesmos dias da semana, sem atípicos/feriados. Há só ~7 semanas de histórico, "
              "então use como referência, não como modelo estatístico. Feriados (Natal, Ano Novo) tendem a ficar abaixo do previsto; picos por incidente não são previsíveis."),
     ]
@@ -317,7 +318,7 @@ def aba_qual(c: an.Ctx):
     tab = dash_table.DataTable(
         data=[{"Item": a, "Quantidade": fmt(b), "% do total": f"{b / n * 100:.1f}%", "Observação": o} for a, b, o in itens],
         columns=[{"name": k, "id": k} for k in ["Item", "Quantidade", "% do total", "Observação"]],
-        style_cell={"textAlign": "left", "padding": "6px 10px", "fontFamily": "inherit"}, style_header={"fontWeight": "600"},
+        style_cell={"textAlign": "left", "padding": "6px 10px", "fontFamily": "system-ui, Segoe UI, sans-serif", "fontSize": "13px"}, style_header={"fontWeight": "600"},
     )
     return [card([html.H3("Completude e consistência"), tab]),
             nota(f"Dia parcial detectado: {PARCIAL:%d/%m/%Y}" if PARCIAL is not None else "Nenhum dia parcial detectado."),
@@ -330,7 +331,7 @@ def aba_dados(c: an.Ctx):
     d = d.round(2)
     tab = dash_table.DataTable(
         data=d.to_dict("records"), columns=[{"name": n, "id": i} for n, i in [("Data", "data"), ("Dia", "dow_nome"), ("Volume", "volume"), ("Categoria", "categoria"), ("Mediana do dia da semana", "mediana_dow"), ("× mediana", "razao"), ("z robusto", "z")]],
-        page_size=20, sort_action="native", filter_action="native", style_cell={"padding": "6px 10px", "fontFamily": "inherit"}, style_header={"fontWeight": "600"},
+        page_size=20, sort_action="native", filter_action="native", style_cell={"padding": "6px 10px", "fontFamily": "system-ui, Segoe UI, sans-serif", "fontSize": "13px"}, style_header={"fontWeight": "600"},
     )
     return [card([html.H3("Volume diário"), tab,
                   html.Div([html.Button("Baixar diário (CSV)", id="btn-diario", className="btn"), html.Button("Baixar dia × hora (CSV)", id="btn-dh", className="btn")], className="btns")])]

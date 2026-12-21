@@ -44,3 +44,6 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,"Sego
 /* mapas de calor: inverte a rampa (baixo = escuro) e mantém o texto legível */
 [data-theme="dark"] .js-plotly-plot .heatmaplayer .hm,[data-theme="dark"] .js-plotly-plot .cbfills{filter:invert(1) hue-rotate(180deg)}
 [data-theme="dark"] .js-plotly-plot .heatmaplayer text{fill:#fff!important;stroke:#0b1018;stroke-width:2.5px;paint-order:stroke;font-weight:600}
+
+.card{overflow-x:auto;max-width:100%;box-sizing:border-box}
+.dash-table-container{max-width:100%;overflow-x:auto}
